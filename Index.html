@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidência De Limpeza para WhatsApp</title>
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #25D366;
+            border-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #25D366;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 10px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .checkbox-group label:hover {
+            border-color: #25D366;
+            background: #f0faf3;
+        }
+
+        .checkbox-group input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #25D366;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="radio"]:checked + span {
+            color: #128C7E;
+            font-weight: 600;
+        }
+
+        .image-pairs-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .image-pairs-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .image-pair {
+            display: flex;
+            gap: 15px;
+            align-items: stretch;
+            margin-bottom: 15px;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            position: relative;
+        }
+
+        .image-pair .pair-number {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: #25D366;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .image-pair-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .image-pair-side .side-label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .image-pair-side .side-label.antes {
+            color: #e67e22;
+        }
+
+        .image-pair-side .side-label.depois {
+            color: #27ae60;
+        }
+
+        .image-drop-zone {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border: 3px dashed #ccc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-drop-zone:hover {
+            border-color: #25D366;
+            background: #e8f5e9;
+        }
+
+        .image-drop-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-drop-zone .placeholder {
+            text-align: center;
+            color: #999;
+        }
+
+        .image-drop-zone .placeholder .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .image-drop-zone .placeholder .text {
+            font-size: 12px;
+        }
+
+        .image-drop-zone .source-buttons {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .image-drop-zone .source-btn {
+            flex: 1;
+            padding: 8px 4px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            color: #555;
+        }
+
+        .image-drop-zone .source-btn:hover {
+            border-color: #25D366;
+            background: #e8f5e9;
+        }
+
+        .image-drop-zone .source-btn .btn-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .image-drop-zone .remove-img-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background 0.3s;
+            z-index: 2;
+        }
+
+        .image-drop-zone .remove-img-btn:hover {
+            background: rgba(255, 0, 0, 1);
+        }
+
+        .remove-pair-btn {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .remove-pair-btn:hover {
+            background: #cc0000;
+        }
+
+        .add-pair-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #25D366;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+            margin-top: 5px;
+            transition: background 0.3s;
+        }
+
+        .add-pair-btn:hover {
+            background: #128C7E;
+        }
+
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preview-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .preview-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .text-preview {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .image-preview-canvas {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            background: white;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-secondary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+                padding: 15px;
+                gap: 20px;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 10px;
+                font-size: 16px;
+            }
+
+            .checkbox-group {
+                gap: 10px;
+            }
+
+            .checkbox-group label {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            .image-pair {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .preview-box {
+                padding: 15px;
+            }
+
+            .text-preview {
+                padding: 15px;
+                font-size: 13px;
+                max-height: 300px;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header h1 {
+                font-size: 18px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ Evidência De Limpeza</h1>
+            <p>Crie mensagens formatadas com fotos Antes/Depois para relatórios de limpeza</p>
+            <div class="nav-tabs">
+                <button class="nav-tab active" id="navEvidencia" onclick="navigateTo('evidencia')">📸 Evidência De Limpeza</button>
+                <button class="nav-tab" id="navRelatorio" onclick="navigateTo('relatorio')">📋 Relatório De Limpeza</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Formulário -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label>📅 Data:</label>
+                    <input type="date" id="data" required>
+                </div>
+
+                <div class="form-group">
+                    <label>👷 Equipe:</label>
+                    <input type="text" id="equipe" placeholder="Ex: Manutenção / Volante" oninput="updatePreview(); saveToLocalStorage();">
+                </div>
+
+                <div class="form-group">
+                    <label>🔧 Atividade:</label>
+                    <input type="text" id="atividade" placeholder="Ex: LIMPEZA PARA VISITA, DECANTADOR ELEVADO" oninput="updatePreview(); saveToLocalStorage();">
+                </div>
+
+                <div class="form-group">
+                    <label>📍 Local:</label>
+                    <input type="text" id="local" placeholder="Ex: B03B E B01 PATIO C" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase(); updatePreview(); saveToLocalStorage();">
+                </div>
+
+                <div class="form-group">
+                    <label>📋 OM:</label>
+                    <input type="text" id="om" placeholder="Ex: 20261193488" oninput="updatePreview(); saveToLocalStorage();">
+                </div>
+
+                <div class="form-group">
+                    <label>📌 Tipo:</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="radio" name="tipoLimpeza" id="tipoDesvio" value="Desvio" onchange="updatePreview(); saveToLocalStorage();">
+                            <span>Desvio</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="tipoLimpeza" id="tipoProgramada" value="Programada" onchange="updatePreview(); saveToLocalStorage();">
+                            <span>Programada</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Observação:</label>
+                    <textarea id="observacao" placeholder="Observações adicionais (opcional)" oninput="updatePreview(); saveToLocalStorage();"></textarea>
+                </div>
+
+                <div class="image-pairs-section">
+                    <h3>📸 Fotos Antes / Depois:</h3>
+                    <div id="imagePairsContainer">
+                        <!-- Pares de imagens serão adicionados aqui -->
+                    </div>
+                    <button class="add-pair-btn" onclick="addImagePair()">➕ Adicionar Par de Fotos</button>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="preview-section">
+                <div class="preview-box">
+                    <h3>📄 Preview do Texto</h3>
+                    <div class="text-preview" id="textPreview">
+                        Configure os campos ao lado para ver o preview...
+                    </div>
+                </div>
+
+                <div class="preview-box">
+                    <h3>🖼️ Preview da Imagem</h3>
+                    <canvas id="imageCanvas" class="image-preview-canvas" style="cursor: grab;"></canvas>
+                    <small style="color: #666; margin-top: 10px; display: block;">
+                        👆 Arraste para mover | 🔍 Scroll/Pinch para zoom
+                    </small>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="updatePreview()">
+                        🔄 Atualizar Preview
+                    </button>
+                    <button class="btn btn-primary" onclick="sendToWhatsApp()">
+                        📱 Enviar para WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let imagePairs = []; // Array de { antes: {src, img, offsetX, offsetY, zoom}, depois: {src, img, offsetX, offsetY, zoom} }
+        let sodexoLogo = null;
+        let sodexoLogoLoading = false;
+        const STORAGE_KEY = 'limpezaReportData';
+
+        // Variáveis para controle de arrasto de imagens no canvas
+        let isDragging = false;
+        let dragTarget = null; // { pairIndex, side: 'antes'|'depois' }
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let cellBounds = [];
+
+        // Variáveis para controle de pinch-zoom
+        let initialPinchDistance = 0;
+        let pinchTarget = null;
+
+        // Carregar logo da Sodexo
+        function loadSodexoLogo() {
+            if (sodexoLogoLoading) return;
+            sodexoLogoLoading = true;
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                sodexoLogo = img;
+                sodexoLogoLoading = false;
+                if (hasAnyImage()) {
+                    combineImages();
+                }
+            };
+            img.onerror = function() {
+                sodexoLogoLoading = false;
+                setTimeout(loadSodexoLogo, 2000);
+            };
+            img.src = 'assets/images/sodexo-logo.png';
+        }
+
+        function hasAnyImage() {
+            return imagePairs.some(p => p.antes.img || p.depois.img);
+        }
+
+        // Salvar dados no localStorage
+        function saveToLocalStorage() {
+            const data = {
+                equipe: document.getElementById('equipe').value,
+                atividade: document.getElementById('atividade').value,
+                local: document.getElementById('local').value,
+                observacao: document.getElementById('observacao').value,
+                om: document.getElementById('om').value,
+                tipo: getSelectedTipo(),
+                pairCount: imagePairs.length
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // Carregar dados do localStorage
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (!savedData) return;
+
+            try {
+                const data = JSON.parse(savedData);
+                if (data.equipe) document.getElementById('equipe').value = data.equipe;
+                if (data.atividade) document.getElementById('atividade').value = data.atividade;
+                if (data.local) document.getElementById('local').value = data.local;
+                if (data.observacao) document.getElementById('observacao').value = data.observacao;
+                if (data.om) document.getElementById('om').value = data.om;
+                if (data.tipo) {
+                    const radio = document.querySelector(`input[name="tipoLimpeza"][value="${data.tipo}"]`);
+                    if (radio) radio.checked = true;
+                }
+            } catch (e) {
+                console.log('Erro ao carregar dados salvos:', e);
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSodexoLogo();
+            loadFromLocalStorage();
+
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('data').value = today;
+
+            // Adicionar primeiro par de imagens
+            if (imagePairs.length === 0) {
+                addImagePair();
+            }
+
+            updatePreview();
+
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', () => { updatePreview(); saveToLocalStorage(); });
+                input.addEventListener('change', () => { updatePreview(); saveToLocalStorage(); });
+            });
+
+            // Event listeners para arrastar imagens no canvas
+            const canvas = document.getElementById('imageCanvas');
+            canvas.addEventListener('mousedown', handleCanvasMouseDown);
+            canvas.addEventListener('mousemove', handleCanvasMouseMove);
+            canvas.addEventListener('mouseup', handleCanvasMouseUp);
+            canvas.addEventListener('mouseleave', handleCanvasMouseUp);
+            canvas.addEventListener('wheel', handleCanvasWheel, { passive: false });
+            canvas.addEventListener('touchstart', handleCanvasTouchStart, { passive: false });
+            canvas.addEventListener('touchmove', handleCanvasTouchMove, { passive: false });
+            canvas.addEventListener('touchend', handleCanvasTouchEnd);
+        });
+
+        // ==================== IMAGE PAIR MANAGEMENT ====================
+
+        function addImagePair() {
+            const pairIndex = imagePairs.length;
+            imagePairs.push({
+                antes: { src: null, img: null, offsetX: 0, offsetY: 0, zoom: 1.0 },
+                depois: { src: null, img: null, offsetX: 0, offsetY: 0, zoom: 1.0 }
+            });
+            renderImagePairs();
+            updatePreview();
+        }
+
+        function removeImagePair(index) {
+            if (imagePairs.length <= 1) return;
+            imagePairs.splice(index, 1);
+            renderImagePairs();
+            updatePreview();
+        }
+
+        function renderImagePairs() {
+            const container = document.getElementById('imagePairsContainer');
+            container.innerHTML = '';
+
+            imagePairs.forEach((pair, index) => {
+                const pairDiv = document.createElement('div');
+                pairDiv.className = 'image-pair';
+                pairDiv.innerHTML = `
+                    <span class="pair-number">Par ${index + 1}</span>
+                    ${imagePairs.length > 1 ? `<button class="remove-pair-btn" onclick="removeImagePair(${index})">✕ Remover</button>` : ''}
+                    <div class="image-pair-side">
+                        <span class="side-label antes">📷 Antes</span>
+                        <div class="image-drop-zone" id="dropAntes_${index}">
+                            ${pair.antes.src
+                                ? `<img src="${pair.antes.src}" alt="Antes ${index + 1}" onclick="triggerImageUpload(${index}, 'antes', 'gallery')"><button class="remove-img-btn" onclick="event.stopPropagation(); removeImageFromPair(${index}, 'antes')">×</button>`
+                                : `<div class="source-buttons">
+                                    <button class="source-btn" onclick="triggerImageUpload(${index}, 'antes', 'camera')">
+                                        <span class="btn-icon">📸</span>Câmera
+                                    </button>
+                                    <button class="source-btn" onclick="triggerImageUpload(${index}, 'antes', 'gallery')">
+                                        <span class="btn-icon">🖼️</span>Galeria
+                                    </button>
+                                </div>`
+                            }
+                        </div>
+                    </div>
+                    <div class="image-pair-side">
+                        <span class="side-label depois">📷 Depois</span>
+                        <div class="image-drop-zone" id="dropDepois_${index}">
+                            ${pair.depois.src
+                                ? `<img src="${pair.depois.src}" alt="Depois ${index + 1}" onclick="triggerImageUpload(${index}, 'depois', 'gallery')"><button class="remove-img-btn" onclick="event.stopPropagation(); removeImageFromPair(${index}, 'depois')">×</button>`
+                                : `<div class="source-buttons">
+                                    <button class="source-btn" onclick="triggerImageUpload(${index}, 'depois', 'camera')">
+                                        <span class="btn-icon">📸</span>Câmera
+                                    </button>
+                                    <button class="source-btn" onclick="triggerImageUpload(${index}, 'depois', 'gallery')">
+                                        <span class="btn-icon">🖼️</span>Galeria
+                                    </button>
+                                </div>`
+                            }
+                        </div>
+                    </div>
+                `;
+                container.appendChild(pairDiv);
+            });
+        }
+
+        function triggerImageUpload(pairIndex, side, source) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*,image/heic,image/heif,.heic,.heif';
+            if (source === 'camera') {
+                input.setAttribute('capture', 'environment');
+            }
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const fileName = file.name.toLowerCase();
+                const isHeic = fileName.endsWith('.heic') || fileName.endsWith('.heif') ||
+                               file.type === 'image/heic' || file.type === 'image/heif';
+
+                if (isHeic && typeof heic2any !== 'undefined') {
+                    // Converter HEIC para JPEG
+                    heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 })
+                        .then(function(conversionResult) {
+                            const jpegBlob = conversionResult;
+                            loadImageFromBlob(jpegBlob, pairIndex, side);
+                        })
+                        .catch(function(err) {
+                            console.error('Erro ao converter HEIC:', err);
+                            // Tentar carregar mesmo assim como fallback
+                            loadImageFromFile(file, pairIndex, side);
+                        });
+                } else {
+                    loadImageFromFile(file, pairIndex, side);
+                }
+            };
+            input.click();
+        }
+
+        function loadImageFromBlob(blob, pairIndex, side) {
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = function() {
+                const c = document.createElement('canvas');
+                c.width = img.width;
+                c.height = img.height;
+                c.getContext('2d').drawImage(img, 0, 0);
+                const dataUrl = c.toDataURL('image/jpeg', 0.92);
+                imagePairs[pairIndex][side] = {
+                    src: dataUrl,
+                    img: img,
+                    offsetX: 0,
+                    offsetY: 0,
+                    zoom: 1.0
+                };
+                renderImagePairs();
+                updatePreview();
+                URL.revokeObjectURL(url);
+            };
+            img.onerror = function() {
+                alert('Não foi possível carregar esta imagem. Tente outro formato (JPG, PNG).');
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+        }
+
+        function loadImageFromFile(file, pairIndex, side) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    imagePairs[pairIndex][side] = {
+                        src: e.target.result,
+                        img: img,
+                        offsetX: 0,
+                        offsetY: 0,
+                        zoom: 1.0
+                    };
+                    renderImagePairs();
+                    updatePreview();
+                };
+                img.onerror = function() {
+                    // Fallback via objectURL
+                    loadImageFromBlob(file, pairIndex, side);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImageFromPair(pairIndex, side) {
+            imagePairs[pairIndex][side] = { src: null, img: null, offsetX: 0, offsetY: 0, zoom: 1.0 };
+            renderImagePairs();
+            updatePreview();
+        }
+
+        // ==================== CANVAS INTERACTION ====================
+
+        function getCanvasCoords(canvas, event) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            return {
+                x: (event.clientX - rect.left) * scaleX,
+                y: (event.clientY - rect.top) * scaleY
+            };
+        }
+
+        function findCellAtPosition(x, y) {
+            for (let i = 0; i < cellBounds.length; i++) {
+                const cell = cellBounds[i];
+                if (x >= cell.x && x <= cell.x + cell.width &&
+                    y >= cell.y && y <= cell.y + cell.height) {
+                    return cell;
+                }
+            }
+            return null;
+        }
+
+        function handleCanvasMouseDown(event) {
+            const canvas = document.getElementById('imageCanvas');
+            const coords = getCanvasCoords(canvas, event);
+            const cell = findCellAtPosition(coords.x, coords.y);
+
+            if (cell && cell.hasImage && (cell.maxOffsetX > 0 || cell.maxOffsetY > 0)) {
+                isDragging = true;
+                dragTarget = { pairIndex: cell.pairIndex, side: cell.side };
+                dragStartX = coords.x;
+                dragStartY = coords.y;
+                canvas.style.cursor = 'grabbing';
+            }
+        }
+
+        function handleCanvasMouseMove(event) {
+            const canvas = document.getElementById('imageCanvas');
+
+            if (isDragging && dragTarget) {
+                const coords = getCanvasCoords(canvas, event);
+                const deltaX = coords.x - dragStartX;
+                const deltaY = coords.y - dragStartY;
+
+                const imageData = imagePairs[dragTarget.pairIndex][dragTarget.side];
+                imageData.offsetX = (imageData.offsetX || 0) + deltaX;
+                imageData.offsetY = (imageData.offsetY || 0) + deltaY;
+
+                dragStartX = coords.x;
+                dragStartY = coords.y;
+
+                combineImages();
+            } else {
+                const coords = getCanvasCoords(canvas, event);
+                const cell = findCellAtPosition(coords.x, coords.y);
+                if (cell && cell.hasImage && (cell.maxOffsetX > 0 || cell.maxOffsetY > 0)) {
+                    canvas.style.cursor = 'grab';
+                } else {
+                    canvas.style.cursor = 'default';
+                }
+            }
+        }
+
+        function handleCanvasMouseUp() {
+            isDragging = false;
+            dragTarget = null;
+            const canvas = document.getElementById('imageCanvas');
+            canvas.style.cursor = 'grab';
+        }
+
+        function handleCanvasTouchStart(event) {
+            event.preventDefault();
+
+            if (event.touches.length === 2) {
+                const touch1 = event.touches[0];
+                const touch2 = event.touches[1];
+                initialPinchDistance = Math.hypot(
+                    touch2.clientX - touch1.clientX,
+                    touch2.clientY - touch1.clientY
+                );
+
+                const canvas = document.getElementById('imageCanvas');
+                const centerX = (touch1.clientX + touch2.clientX) / 2;
+                const centerY = (touch1.clientY + touch2.clientY) / 2;
+                const coords = getCanvasCoords(canvas, { clientX: centerX, clientY: centerY });
+                const cell = findCellAtPosition(coords.x, coords.y);
+                pinchTarget = cell ? { pairIndex: cell.pairIndex, side: cell.side } : null;
+                return;
+            }
+
+            const touch = event.touches[0];
+            handleCanvasMouseDown({ clientX: touch.clientX, clientY: touch.clientY });
+        }
+
+        function handleCanvasTouchMove(event) {
+            event.preventDefault();
+
+            if (event.touches.length === 2) {
+                const touch1 = event.touches[0];
+                const touch2 = event.touches[1];
+                const currentDistance = Math.hypot(
+                    touch2.clientX - touch1.clientX,
+                    touch2.clientY - touch1.clientY
+                );
+
+                if (initialPinchDistance > 0 && pinchTarget) {
+                    const zoomDelta = (currentDistance - initialPinchDistance) / 200;
+                    const imageData = imagePairs[pinchTarget.pairIndex][pinchTarget.side];
+                    imageData.zoom = Math.max(0.5, Math.min(3.0, (imageData.zoom || 1.0) + zoomDelta));
+                    initialPinchDistance = currentDistance;
+                    combineImages();
+                }
+                return;
+            }
+
+            const touch = event.touches[0];
+            handleCanvasMouseMove({ clientX: touch.clientX, clientY: touch.clientY });
+        }
+
+        function handleCanvasTouchEnd() {
+            isDragging = false;
+            dragTarget = null;
+            initialPinchDistance = 0;
+            pinchTarget = null;
+            const canvas = document.getElementById('imageCanvas');
+            canvas.style.cursor = 'grab';
+        }
+
+        function handleCanvasWheel(event) {
+            event.preventDefault();
+            const canvas = document.getElementById('imageCanvas');
+            const coords = getCanvasCoords(canvas, event);
+            const cell = findCellAtPosition(coords.x, coords.y);
+
+            if (cell && cell.hasImage) {
+                const imageData = imagePairs[cell.pairIndex][cell.side];
+                const zoomDelta = event.deltaY > 0 ? -0.1 : 0.1;
+                imageData.zoom = Math.max(0.5, Math.min(3.0, (imageData.zoom || 1.0) + zoomDelta));
+                combineImages();
+            }
+        }
+
+        // ==================== MESSAGE & PREVIEW ====================
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString + 'T00:00:00');
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        function getSelectedTipo() {
+            const selected = document.querySelector('input[name="tipoLimpeza"]:checked');
+            return selected ? selected.value : '';
+        }
+
+        function generateMessage() {
+            const data = formatDate(document.getElementById('data').value);
+            const equipe = document.getElementById('equipe').value;
+            const atividade = document.getElementById('atividade').value;
+            const local = document.getElementById('local').value.toUpperCase();
+            const om = document.getElementById('om').value;
+            const tipo = getSelectedTipo();
+            const observacao = document.getElementById('observacao').value;
+
+            let message = `🖼️ EVIDÊNCIA DE LIMPEZA – SODEXO.\n\n`;
+
+            if (data) message += `📅 DATA: ${data}\n`;
+            if (equipe) message += `👷 EQUIPE: ${equipe}\n`;
+            if (atividade) message += `🔧 ATIVIDADE: ${atividade}\n`;
+            if (local) message += `📍 LOCAL: ${local}\n`;
+            if (om) message += `📋 OM: ${om}\n`;
+            if (tipo) message += `📌 TIPO: ${tipo}\n`;
+            if (observacao) message += `\n📝 OBSERVAÇÃO:\n${observacao}\n`;
+
+            return message;
+        }
+
+        function updatePreview() {
+            const message = generateMessage();
+            document.getElementById('textPreview').textContent = message;
+
+            if (hasAnyImage()) {
+                combineImages();
+            } else {
+                const canvas = document.getElementById('imageCanvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 400;
+                canvas.height = 300;
+                ctx.fillStyle = '#f0f0f0';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#999';
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Adicione fotos Antes/Depois', canvas.width / 2, canvas.height / 2);
+            }
+        }
+
+        function combineImages() {
+            const canvas = document.getElementById('imageCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // base width in CSS pixels; can be adjusted for higher resolution exports
+            const baseCanvasWidth = 1200; // increased from 800 for better clarity
+            const padding = 10;
+            const headerHeight = 30;
+            const cellWidth = (baseCanvasWidth - padding * 3) / 2;
+            const cellHeight = cellWidth * 0.75;
+
+            // Only consider pairs that have at least one image
+            const activePairs = imagePairs.filter(p => p.antes.img || p.depois.img);
+            if (activePairs.length === 0) return;
+
+            // Calcular altura do texto do relatório abaixo das fotos
+            const reportLines = generateMessage().split('\n').filter(l => l.trim() !== '');
+            const reportLineHeight = 22;
+            const reportPadding = 20;
+            const reportHeight = reportPadding + reportLines.length * reportLineHeight + reportPadding;
+
+            const totalHeight = padding + activePairs.length * (headerHeight + cellHeight + padding) + reportHeight;
+
+            // account for device pixel ratio to improve sharpness on high-DPI screens & in exported file
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = baseCanvasWidth * dpr;
+            canvas.height = totalHeight * dpr;
+            // scale drawing operations so all coordinates can stay in CSS pixels
+            ctx.scale(dpr, dpr);
+
+            // White background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, baseCanvasWidth, totalHeight);
+
+            cellBounds = [];
+
+            let currentY = padding;
+            let pairGlobalIndex = 0;
+
+            imagePairs.forEach((pair, pairIndex) => {
+                if (!pair.antes.img && !pair.depois.img) return;
+
+                // Draw pair header labels
+                const leftX = padding;
+                const rightX = padding + cellWidth + padding;
+
+                ctx.fillStyle = '#e67e22';
+                ctx.font = 'bold 16px Segoe UI, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(`ANTES`, leftX + cellWidth / 2, currentY + 20);
+
+                ctx.fillStyle = '#27ae60';
+                ctx.fillText(`DEPOIS`, rightX + cellWidth / 2, currentY + 20);
+
+                currentY += headerHeight;
+
+                // Draw each side
+                ['antes', 'depois'].forEach((side, colIndex) => {
+                    const x = colIndex === 0 ? leftX : rightX;
+                    const y = currentY;
+                    const imageData = pair[side];
+
+                    // Cell background
+                    ctx.fillStyle = '#f5f5f5';
+                    ctx.fillRect(x, y, cellWidth, cellHeight);
+
+                    if (imageData.img) {
+                        const img = imageData.img;
+                        const zoom = imageData.zoom || 1.0;
+
+                        let drawWidth, drawHeight, baseOffsetX = 0, baseOffsetY = 0;
+                        const imgRatio = img.width / img.height;
+                        const cellRatio = cellWidth / cellHeight;
+
+                        if (imgRatio > cellRatio) {
+                            drawHeight = cellHeight * zoom;
+                            drawWidth = drawHeight * imgRatio;
+                        } else {
+                            drawWidth = cellWidth * zoom;
+                            drawHeight = drawWidth / imgRatio;
+                        }
+                        baseOffsetX = -(drawWidth - cellWidth) / 2;
+                        baseOffsetY = -(drawHeight - cellHeight) / 2;
+
+                        const customX = imageData.offsetX || 0;
+                        const customY = imageData.offsetY || 0;
+                        const maxOffsetX = Math.max(0, (drawWidth - cellWidth) / 2);
+                        const maxOffsetY = Math.max(0, (drawHeight - cellHeight) / 2);
+                        const finalOffsetX = baseOffsetX + Math.max(-maxOffsetX, Math.min(maxOffsetX, customX));
+                        const finalOffsetY = baseOffsetY + Math.max(-maxOffsetY, Math.min(maxOffsetY, customY));
+
+                        cellBounds.push({
+                            pairIndex: pairIndex,
+                            side: side,
+                            x: x,
+                            y: y,
+                            width: cellWidth,
+                            height: cellHeight,
+                            maxOffsetX: maxOffsetX,
+                            maxOffsetY: maxOffsetY,
+                            hasImage: true
+                        });
+
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(x, y, cellWidth, cellHeight);
+                        ctx.clip();
+                        ctx.drawImage(img, x + finalOffsetX, y + finalOffsetY, drawWidth, drawHeight);
+                        ctx.restore();
+                    } else {
+                        // Empty cell placeholder
+                        cellBounds.push({
+                            pairIndex: pairIndex,
+                            side: side,
+                            x: x,
+                            y: y,
+                            width: cellWidth,
+                            height: cellHeight,
+                            maxOffsetX: 0,
+                            maxOffsetY: 0,
+                            hasImage: false
+                        });
+
+                        ctx.fillStyle = '#ccc';
+                        ctx.font = '14px Segoe UI, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Sem foto', x + cellWidth / 2, y + cellHeight / 2);
+                    }
+
+                    // Border
+                    ctx.strokeStyle = '#ddd';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(x, y, cellWidth, cellHeight);
+                });
+
+                currentY += cellHeight + padding;
+                pairGlobalIndex++;
+            });
+
+            // Desenhar texto do relatório abaixo das fotos
+            ctx.fillStyle = '#f8f8f8';
+            ctx.fillRect(0, currentY, baseCanvasWidth, reportHeight);
+
+            ctx.fillStyle = '#333';
+            ctx.font = '15px Segoe UI, sans-serif';
+            ctx.textAlign = 'left';
+            let textY = currentY + reportPadding + 5;
+            reportLines.forEach(line => {
+                ctx.fillText(line, padding + 10, textY);
+                textY += reportLineHeight;
+            });
+
+            // Logo da Sodexo no canto superior direito
+            if (sodexoLogo) {
+                const logoMaxWidth = 120;
+                const logoMaxHeight = 40;
+                const logoRatio = sodexoLogo.width / sodexoLogo.height;
+
+                let logoWidth, logoHeight;
+                if (logoRatio > logoMaxWidth / logoMaxHeight) {
+                    logoWidth = logoMaxWidth;
+                    logoHeight = logoWidth / logoRatio;
+                } else {
+                    logoHeight = logoMaxHeight;
+                    logoWidth = logoHeight * logoRatio;
+                }
+
+                const logoX = baseCanvasWidth - logoWidth - 15;
+                const logoY = 10;
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.fillRect(logoX - 8, logoY - 5, logoWidth + 16, logoHeight + 10);
+                ctx.drawImage(sodexoLogo, logoX, logoY, logoWidth, logoHeight);
+            } else {
+                loadSodexoLogo();
+            }
+        }
+
+        // ==================== WHATSAPP ====================
+
+        async function sendToWhatsApp() {
+            const message = generateMessage();
+
+            if (!message.trim()) {
+                alert('Por favor, preencha os campos antes de enviar!');
+                return;
+            }
+
+            if (hasAnyImage()) {
+                const canvas = document.getElementById('imageCanvas');
+                var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+                if (isMobile && navigator.share && navigator.canShare) {
+                    try {
+                        canvas.toBlob(async (blob) => {
+                            const file = new File([blob], 'limpeza.jpg', { type: 'image/jpeg' });
+
+                            if (navigator.canShare({ files: [file] })) {
+                                await navigator.share({
+                                    files: [file],
+                                    text: message
+                                });
+                            } else {
+                                openWhatsAppWithText(message);
+                            }
+                        }, 'image/jpeg', 0.95);
+                    } catch (err) {
+                        console.log('Erro ao compartilhar:', err);
+                        openWhatsAppWithText(message);
+                    }
+                } else {
+                    canvas.toBlob(async (blob) => {
+                        try {
+                            await navigator.clipboard.write([
+                                new ClipboardItem({ 'image/png': blob })
+                            ]);
+                            alert('Imagem copiada para a área de transferência!\nNo WhatsApp Web, cole com Ctrl+V para anexar a foto.');
+                        } catch (err) {
+                            var url = URL.createObjectURL(blob);
+                            var a = document.createElement('a');
+                            a.href = url;
+                            a.download = 'limpeza-sodexo.png';
+                            a.click();
+                            URL.revokeObjectURL(url);
+                            alert('Imagem baixada!\nAnexe manualmente no WhatsApp Web.');
+                        }
+                        openWhatsAppWithText(message);
+                    }, 'image/png');
+                }
+            } else {
+                openWhatsAppWithText(message);
+            }
+        }
+
+        function openWhatsAppWithText(message) {
+            var encodedMessage = encodeURIComponent(message);
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.open('https://api.whatsapp.com/send?text=' + encodedMessage, '_blank');
+            } else {
+                window.open('https://web.whatsapp.com/send?text=' + encodedMessage, '_blank');
+            }
+        }
+
+        // ==================== NAVIGATION ====================
+
+        function navigateTo(page) {
+            // Atualizar estilos dos botões
+            const navEvidencia = document.getElementById('navEvidencia');
+            const navRelatorio = document.getElementById('navRelatorio');
+
+            if (page === 'evidencia') {
+                navEvidencia.classList.add('active');
+                navRelatorio.classList.remove('active');
+                window.location.href = 'index.html';
+            } else if (page === 'relatorio') {
+                navEvidencia.classList.remove('active');
+                navRelatorio.classList.add('active');
+                window.location.href = 'relatorio.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório De Limpeza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #25D366;
+            border-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .report-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #25D366;
+        }
+
+        .report-section h2 {
+            color: #128C7E;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-grid.dynamic-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .info-item label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item input,
+        .info-item textarea,
+        .info-item select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .info-item textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .info-item textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .info-item input:focus,
+        .info-item textarea:focus,
+        .info-item select:focus {
+            outline: none;
+            border-color: #25D366;
+            background-color: #f0faf3;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-secondary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-message h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .add-fields-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #25D366;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .add-fields-btn:hover {
+            background: #128C7E;
+        }
+
+        .remove-fields-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #ff4444;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: background 0.3s;
+            align-self: flex-end;
+            margin-top: 10px;
+        }
+
+        .remove-fields-btn:hover {
+            background: #cc0000;
+        }
+
+        .dynamic-fields-group {
+            display: contents;
+        }
+
+        .dynamic-fields-group.first {
+            display: contents;
+        }
+
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preview-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .preview-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .text-preview {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .image-preview-canvas {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .content {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .report-section {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-box {
+                padding: 15px;
+            }
+
+            .text-preview {
+                padding: 15px;
+                font-size: 13px;
+                max-height: 300px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Relatório De Limpeza</h1>
+            <p>Acompanhe e gerencie todos os relatórios de limpeza realizados</p>
+            <div class="nav-tabs">
+                <button class="nav-tab" id="navEvidencia" onclick="navigateTo('evidencia')">📸 Evidência De Limpeza</button>
+                <button class="nav-tab active" id="navRelatorio" onclick="navigateTo('relatorio')">📋 Relatório De Limpeza</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="report-section">
+                <h2>🔍 Filtros De Busca</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Período - Data Inicial:</label>
+                        <input type="date" id="dataInicial">
+                    </div>
+                    <div class="info-item">
+                        <label>Encarregado:</label>
+                        <input type="text" id="filtroEncarregado" placeholder="Digite o nome do encarregado">
+                    </div>
+                    <div class="info-item">
+                        <label>Equipe:</label>
+                        <input type="text" id="filtroEquipe" placeholder="Digite o nome da equipe">
+                    </div>
+                </div>
+
+                <div id="dynamicFieldsContainer">
+                    <div class="dynamic-fields-group first">
+                        <div class="info-item">
+                            <label>OM:</label>
+                            <input type="text" class="filtroOM" placeholder="Digite o número OM">
+                        </div>
+                        <div class="info-item">
+                            <label>Local:</label>
+                            <input type="text" class="filtroLocal" placeholder="Digite o local">
+                        </div>
+                        <div class="info-item">
+                            <label>Status:</label>
+                            <select class="filtroStatus">
+                                <option value="">Todos os Status</option>
+                                <option value="pendente">Pendente</option>
+                                <option value="concluido">Concluído</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label>Observação:</label>
+                            <textarea class="filtroObservacao" placeholder="Observações adicionais (opcional)"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-fields-btn" onclick="addDynamicFields()">➕ Adicionar Mais Campos</button>
+            </div>
+
+            <div class="report-section">
+                <h2>📋 Preview do Relatório</h2>
+                <div class="preview-section">
+                    <div class="preview-box">
+                        <h3>📄 Preview do Texto</h3>
+                        <div class="text-preview" id="textPreview">
+                            Configure os campos ao lado para ver o preview...
+                        </div>
+                    </div>
+
+                    <div class="preview-box">
+                        <h3>🖼️ Preview da Imagem</h3>
+                        <canvas id="imageCanvas" class="image-preview-canvas"></canvas>
+                        <small style="color: #666; margin-top: 10px; display: block;">
+                            Preview em tempo real dos dados preenchidos
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-section">
+                <h2>📊 Relatórios Salvos</h2>
+                <div class="empty-message">
+                    <h3>Nenhum relatório encontrado</h3>
+                    <p>Os relatórios que você criar na aba "Evidência De Limpeza" aparecerão aqui.</p>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="navigateTo('evidencia')">← Voltar para Evidência De Limpeza</button>
+                <button class="btn btn-primary" onclick="sendRelatorioToWhatsApp()">
+                    📱 Enviar para WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let fieldGroupCount = 1;
+
+        function navigateTo(page) {
+            // Atualizar estilos dos botões
+            const navEvidencia = document.getElementById('navEvidencia');
+            const navRelatorio = document.getElementById('navRelatorio');
+
+            if (page === 'evidencia') {
+                navEvidencia.classList.add('active');
+                navRelatorio.classList.remove('active');
+                window.location.href = 'index.html';
+            } else if (page === 'relatorio') {
+                navEvidencia.classList.remove('active');
+                navRelatorio.classList.add('active');
+                window.location.href = 'relatorio.html';
+            }
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString + 'T00:00:00');
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        function generatePreviewMessage() {
+            const dataInicial = document.getElementById('dataInicial').value;
+            const encarregado = document.getElementById('filtroEncarregado').value;
+            const equipe = document.getElementById('filtroEquipe').value;
+
+            let message = `📋 RELATÓRIO DE LIMPEZA – SODEXO.\n\n`;
+
+            if (dataInicial) message += `📅 DATA: ${formatDate(dataInicial)}\n`;
+            if (encarregado) message += `👤 ENCARREGADO: ${encarregado}\n`;
+            if (equipe) message += `👷 EQUIPE: ${equipe}\n`;
+
+            // Adicionar campos OM, Local, Status, Observação
+            const oms = document.querySelectorAll('.filtroOM');
+            const locais = document.querySelectorAll('.filtroLocal');
+            const status = document.querySelectorAll('.filtroStatus');
+            const observacoes = document.querySelectorAll('.filtroObservacao');
+
+            if (oms.length > 0) {
+                message += `\n📋 DETALHES DOS SERVIÇOS:\n`;
+                
+                oms.forEach((om, index) => {
+                    if (om.value) {
+                        message += `\n🔹 Limpeza ${index + 1}:\n`;
+                        if (om.value) message += `   OM: ${om.value}\n`;
+                        if (locais[index] && locais[index].value) message += `   Local: ${locais[index].value}\n`;
+                        if (status[index] && status[index].value) message += `   Status: ${status[index].value.charAt(0).toUpperCase() + status[index].value.slice(1)}\n`;
+                        if (observacoes[index] && observacoes[index].value) message += `   Observação: ${observacoes[index].value}\n`;
+                    }
+                });
+            }
+
+            return message;
+        }
+
+        function updatePreview() {
+            const message = generatePreviewMessage();
+            document.getElementById('textPreview').textContent = message;
+            drawPreviewCanvas();
+        }
+
+        function drawPreviewCanvas() {
+            const canvas = document.getElementById('imageCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const baseCanvasWidth = 1200; // maior largura para mais resolução
+            const padding = 20;
+            const lineHeight = 24;
+            const headerHeight = 50;
+
+            const message = generatePreviewMessage();
+            const lines = message.split('\n');
+
+            const textHeight = padding + headerHeight + (lines.length * lineHeight) + padding;
+            const totalHeight = textHeight;
+
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = baseCanvasWidth * dpr;
+            canvas.height = totalHeight * dpr;
+
+            ctx.scale(dpr, dpr);
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, baseCanvasWidth, totalHeight);
+
+            // Header
+            ctx.fillStyle = '#25D366';
+            ctx.fillRect(0, 0, baseCanvasWidth, headerHeight);
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('📋 RELATÓRIO DE LIMPEZA', padding, headerHeight / 2 + 6);
+
+            // Conteúdo
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'left';
+
+            let yPos = padding + headerHeight + lineHeight;
+            lines.forEach(line => {
+                if (line.trim()) {
+                    ctx.fillText(line, padding, yPos);
+                }
+                yPos += lineHeight;
+            });
+
+            // Logo Sodexo (placeholder)
+            ctx.fillStyle = '#128C7E';
+            ctx.font = '10px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('SODEXO', baseCanvasWidth - padding, totalHeight - padding);
+        }
+
+        function addDynamicFields() {
+            fieldGroupCount++;
+            const container = document.getElementById('dynamicFieldsContainer');
+            
+            const newGroup = document.createElement('div');
+            newGroup.className = 'dynamic-fields-group';
+            newGroup.id = 'fieldGroup' + fieldGroupCount;
+            
+            newGroup.innerHTML = `
+                <div class="info-item">
+                    <label>OM:</label>
+                    <input type="text" class="filtroOM" placeholder="Digite o número OM" oninput="updatePreview()">
+                </div>
+                <div class="info-item">
+                    <label>Local:</label>
+                    <input type="text" class="filtroLocal" placeholder="Digite o local" oninput="updatePreview()">
+                </div>
+                <div class="info-item">
+                    <label>Status:</label>
+                    <select class="filtroStatus" onchange="updatePreview()">
+                        <option value="">Todos os Status</option>
+                        <option value="pendente">Pendente</option>
+                        <option value="concluido">Concluído</option>
+                    </select>
+                </div>
+                <div class="info-item">
+                    <label>Observação:</label>
+                    <textarea class="filtroObservacao" placeholder="Observações adicionais (opcional)" oninput="updatePreview()"></textarea>
+                </div>
+                <button class="remove-fields-btn" onclick="removeDynamicFields('fieldGroup${fieldGroupCount}'); updatePreview();">🗑️ Remover</button>
+            `;
+            
+            container.appendChild(newGroup);
+            updatePreview();
+        }
+
+        function removeDynamicFields(groupId) {
+            const group = document.getElementById(groupId);
+            if (group) {
+                group.remove();
+            }
+        }
+
+        function openWhatsAppWithText(message) {
+            var encodedMessage = encodeURIComponent(message);
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.open('https://api.whatsapp.com/send?text=' + encodedMessage, '_blank');
+            } else {
+                window.open('https://web.whatsapp.com/send?text=' + encodedMessage, '_blank');
+            }
+        }
+
+        async function sendRelatorioToWhatsApp() {
+            const message = generatePreviewMessage();
+
+            if (!message.trim()) {
+                alert('Por favor, preencha os campos antes de enviar!');
+                return;
+            }
+
+            const canvas = document.getElementById('imageCanvas');
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (isMobile && navigator.share && navigator.canShare) {
+                try {
+                    canvas.toBlob(async (blob) => {
+                        const file = new File([blob], 'relatorio.jpg', { type: 'image/jpeg' });
+
+                        if (navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                files: [file],
+                                text: message
+                            });
+                        } else {
+                            openWhatsAppWithText(message);
+                        }
+                    }, 'image/jpeg', 0.95);
+                } catch (err) {
+                    console.log('Erro ao compartilhar:', err);
+                    openWhatsAppWithText(message);
+                }
+            } else {
+                canvas.toBlob(async (blob) => {
+                    try {
+                        await navigator.clipboard.write([
+                            new ClipboardItem({ 'image/png': blob })
+                        ]);
+                        alert('Imagem copiada para a área de transferência!\nNo WhatsApp Web, cole com Ctrl+V para anexar a foto.');
+                    } catch (err) {
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'relatorio-sodexo.png';
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        alert('Imagem baixada!\nAnexe manualmente no WhatsApp Web.');
+                    }
+                    openWhatsAppWithText(message);
+                }, 'image/png');
+            }
+        }
+
+        // Inicializar data de hoje por padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            
+            document.getElementById('dataInicial').valueAsDate = today;
+
+            // Adicionar event listeners aos campos existentes
+            document.getElementById('dataInicial').addEventListener('change', updatePreview);
+            document.getElementById('filtroEncarregado').addEventListener('input', updatePreview);
+            document.getElementById('filtroEquipe').addEventListener('input', updatePreview);
+
+            const oms = document.querySelectorAll('.filtroOM');
+            const locais = document.querySelectorAll('.filtroLocal');
+            const status = document.querySelectorAll('.filtroStatus');
+            const observacoes = document.querySelectorAll('.filtroObservacao');
+
+            oms.forEach(om => om.addEventListener('input', updatePreview));
+            locais.forEach(local => local.addEventListener('input', updatePreview));
+            status.forEach(st => st.addEventListener('change', updatePreview));
+            observacoes.forEach(obs => obs.addEventListener('input', updatePreview));
+
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
